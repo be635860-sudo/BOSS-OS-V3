@@ -3,63 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BOSS OS V3</title>
+<title>BOSS OS EGYPT V3</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
-body{background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);height:100vh;overflow:hidden;color:white}
-.topbar{height:42px;background:rgba(0,0,0,.45);backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;padding:0 15px;font-size:14px}
-.desktop{height:calc(100vh - 92px);padding:20px;display:grid;grid-template-columns:repeat(auto-fill,90px);gap:18px;align-content:start}
-.app{width:80px;text-align:center;cursor:pointer}
-.icon{width:62px;height:62px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:30px;margin:auto;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(5px)}
-.app span{font-size:12px;margin-top:6px;display:block}
-.taskbar{height:50px;background:rgba(0,0,0,.55);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;gap:10px}
-.taskbar button{background:rgba(255,255,255,.15);border:none;color:white;padding:8px 16px;border-radius:20px;cursor:pointer}
-.window{display:none;position:fixed;top:60px;left:50%;transform:translateX(-50%);width:92%;max-width:520px;height:420px;background:#1e1e2e;border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);z-index:10}
-.window-head{background:#2a2a3d;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
-.window-head b{font-size:14px}
-.close{background:#ff4757;border:none;color:white;width:28px;height:28px;border-radius:50%;cursor:pointer}
-.window-body{padding:16px;height:calc(100% - 48px);overflow:auto}
-input,textarea{width:100%;padding:10px;border-radius:10px;border:none;outline:none;margin:6px 0;background:#2e2e44;color:white}
-.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
-.calc-grid button{padding:14px;border:none;border-radius:10px;background:#3a3a55;color:white;font-size:18px;cursor:pointer}
-.calc-grid button:hover{background:#4a4a70}
-.note{ background:#fff9c4;color:#333;padding:10px;border-radius:10px;margin:6px 0;text-align:right}
-</style>
-</head>
-<body>
-<div class="topbar"><b>👑 BOSS OS V3</b><span id="clock">--:--</span></div>
-
-<div class="desktop">
-<div class="app" onclick="openApp('calc')"><div class="icon">🧮</div><span>آلة حاسبة</span></div>
-<div class="app" onclick="openApp('notes')"><div class="icon">📝</div><span>ملاحظات</span></div>
-<div class="app" onclick="openApp('todo')"><div class="icon">✅</div><span>مهامي</span></div>
-<div class="app" onclick="openApp('about')"><div class="icon">👑</div><span>عن BOSS</span></div>
-<div class="app" onclick="openApp('browser')"><div class="icon">🌐</div><span>متصفح</span></div>
-<div class="app" onclick="openApp('music')"><div class="icon">🎵</div><span>موسيقى</span></div>
-</div>
-
-<div id="calc" class="window"><div class="window-head"><b>🧮 آلة حاسبة</b><button class="close" onclick="closeApp('calc')">X</button></div><div class="window-body"><input id="calcInput" readonly placeholder="0"><div class="calc-grid"><button onclick="addCalc('7')">7</button><button onclick="addCalc('8')">8</button><button onclick="addCalc('9')">9</button><button onclick="addCalc('/')">/</button><button onclick="addCalc('4')">4</button><button onclick="addCalc('5')">5</button><button onclick="addCalc('6')">6</button><button onclick="addCalc('*')">×</button><button onclick="addCalc('1')">1</button><button onclick="addCalc('2')">2</button><button onclick="addCalc('3')">3</button><button onclick="addCalc('-')">-</button><button onclick="addCalc('0')">0</button><button onclick="addCalc('.')">.</button><button onclick="calcResult()">=</button><button onclick="addCalc('+')">+</button></div><button onclick="document.getElementById('calcInput').value=''" style="width:100%;margin-top:10px;padding:10px;border:none;border-radius:10px;background:#ff4757;color:white">مسح</button></div></div>
-
-<div id="notes" class="window"><div class="window-head"><b>📝 ملاحظات</b><button class="close" onclick="closeApp('notes')">X</button></div><div class="window-body"><textarea id="noteText" placeholder="اكتب ملاحظتك هنا..."></textarea><button onclick="saveNote()" style="padding:10px 18px;border:none;border-radius:10px;background:#00d2ff;color:white">حفظ</button><div id="notesList"></div></div></div>
-
-<div id="todo" class="window"><div class="window-head"><b>✅ مهامي</b><button class="close" onclick="closeApp('todo')">X</button></div><div class="window-body"><input id="todoInput" placeholder="اكتب مهمة جديدة..."><button onclick="addTodo()" style="padding:10px 18px;border:none;border-radius:10px;background:#7bed9f;color:#000">اضافة</button><div id="todoList"></div></div></div>
-
-<div id="about" class="window"><div class="window-head"><b>👑 عن BOSS</b><button class="close" onclick="closeApp('about')">X</button></div><div class="window-body" style="text-align:center"><h1 style="font-size:60px">👑</h1><h2>BOSS OS V3</h2><p style="margin-top:10px;opacity:.8">نظامك الخاص، معمول بايدك يا BOSS<br>نسخة 3.0 - 2026</p><p style="margin-top:20px;background:rgba(255,255,255,.1);padding:12px;border-radius:12px">انت دلوقتي عندك موقع شغال على GitHub Pages 🔥</p></div></div>
-
-<div id="browser" class="window"><div class="window-head"><b>🌐 متصفح</b><button class="close" onclick="closeApp('browser')">X</button></div><div class="window-body"><input placeholder="ابحث هنا..."><p style="margin-top:15px">جرب تفتح:<br>• google.com<br>• youtube.com<br>• github.com</p><button onclick="window.open('https://google.com','_blank')" style="padding:10px 16px;border:none;border-radius:10px;background:white;margin-top:10px">افتح جوجل</button></div></div>
-
-<div id="music" class="window"><div class="window-head"><b>🎵 موسيقى</b><button class="close" onclick="closeApp('music')">X</button></div><div class="window-body" style="text-align:center"><div style="font-size:60px">🎵</div><h3>أغاني BOSS</h3><p style="opacity:.7;margin:10px 0">شغل مودك يا BOSS</p><button onclick="alert('شغلت مزيكا يا BOSS 🔥')" style="padding:12px 20px;border:none;border-radius:20px;background:#ff6b81;color:white;font-size:16px">▶ تشغيل</button></div></div>
-
-<div class="taskbar"><button onclick="openApp('calc')">🧮 حاسبة</button><button onclick="openApp('notes')">📝 ملاحظات</button><button onclick="openApp('todo')">✅ مهامي</button><button onclick="openApp('about')">👑 BOSS</button></div>
-
-<script>
-function openApp(id){document.querySelectorAll('.window').forEach(w=>w.style.display='none');document.getElementById(id).style.display='block'}
-function closeApp(id){document.getElementById(id).style.display='none'}
-function addCalc(v){document.getElementById('calcInput').value+=v}
-function calcResult(){try{document.getElementById('calcInput').value=eval(document.getElementById('calcInput').value)}catch(e){alert('غلط يا BOSS')}}
-function saveNote(){let t=document.getElementById('noteText').value;if(!t)return;let d=document.createElement('div');d.className='note';d.textContent=t;document.getElementById('notesList').appendChild(d);document.getElementById('noteText').value=''}
-function addTodo(){let v=document.getElementById('todoInput').value;if(!v)return;let d=document.createElement('div');d.style.cssText='background:rgba(255,255,255,.1);padding:10px;border-radius:10px;margin:6px 0';d.textContent='✅ '+v;d.onclick=()=>d.style.opacity=.4;document.getElementById('todoList').appendChild(d);document.getElementById('todoInput').value=''}
-setInterval(()=>{let d=new Date();document.getElementById('clock').textContent=d.toLocaleTimeString('ar-EG')},1000)
-</script>
-</body>
-</html>
+/* الماوس زي ويندوز 11 بالظبط */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 2 L4 20 L9 15.5 L11.5 21 L13.8 20 L11.3 14.8 L18 14.5 Z' fill='white' stroke='black' stroke-width='1.2'/%3E%3C/svg%3E"),
