@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>BOSS OS EGYPT V3</title>
+<style>
+body{margin:0;height:100vh;background:#000 url('IMG-20261228-WA5241.jpg') center/cover no-repeat;text-align:center;font-family:Arial;color:white;overflow:hidden}
+.topbar{background:rgba(0,0,0,0.7);color:gold;padding:10px;display:flex;justify-content:space-between;font-weight:bold}
+h1{color:gold;font-size:42px;text-shadow:0 0 20px gold;margin:20px 0 0}
+.dock{margin-top:20px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.dock button{background:rgba(0,0,0,0.7);color:gold;border:2px solid gold;padding:15px;font-size:18px;border-radius:15px}
+.win{display:none;width:90%;max-width:600px;background:white;color:black;margin:15px auto;border:3px solid gold;border-radius:15px;padding:15px}
+.win iframe{width:100%;height:300px;border:none}
+#lock{position:fixed;inset:0;background:#000 url('IMG-20261228-WA5241.jpg') center/cover no-repeat;display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:99}
+#lock input{padding:15px;font-size:20px;border-radius:15px;border:2px solid gold;text-align:center}
+#lock button{padding:15px 30px;font-size:20px;background:gold;border:none;border-radius:15px;margin-top:15px}
+</style>
+</head>
+<body>
+
+<div id="lock">
+  <h1 style="font-size:50px">BOSS OS EGYPT V3</h1>
+  <p style="font-size:20px">اكتب الباسورد عشان تدخل</p>
+  <input id="pass" type="password" placeholder="الباسورد">
+  <button onclick="unlock()">دخول 🔓</button>
+  <p id="err" style="color:red"></p>
+  <p style="color:gold">الباسورد: 1234</p>
+</div>
+
+<div class="topbar"><span>👑 BOSS OS</span><span id="clock">--:--</span><span>🇪🇬 مصر</span></div>
+<h1 id="mainTitle">BOSS OS EGYPT V3</h1>
+
+<div class="dock">
+  <button onclick="show('browser')">🌐 متصفح</button>
+  <button onclick="show('calc')">🧮 آلة حاسبة</button>
+  <button onclick="show('notes')">📝 ملاحظات</button>
+  <button onclick="show('games')">🎮 ألعاب</button>
+  <button onclick="show('settings')">⚙️ إعدادات</button>
+  <button onclick="lockAgain()">🔒 قفل</button>
+</div>
+
+<div id="browser" class="win">
+  <input id="urlBox" value="https://duckduckgo.com" style="width:65%;padding:10px">
+  <button onclick="goBrowser()">روح</button> <button onclick="hide('browser')">✕</button><br><br>
+  <iframe id="frame" src="https://duckduckgo.com"></iframe>
+</div>
+<div id="calc" class="win"><h2>🧮 آلة حاسبة</h2><input id="calcBox" style="width:80%;padding:12px;font-size:20px"><br><br><button onclick="calcGo()">=</button> <button onclick="hide('calc')">✕</button><h3 id="calcRes"></h3></div>
+<div id="notes" class="win"><h2>📝 ملاحظات</h2><textarea style="width:90%;height:100px;padding:10px" placeholder="اكتب هنا يا BOSS..."></textarea><br><br><button onclick="hide('notes')">✕ قفل</button></div>
+<div id="games" class="win"><h2>🎮 ألعاب</h2><button onclick="window.open('https://poki.com','_blank')">Poki</button> <button onclick="window.open('https://www.crazygames.com','_blank')">Crazy Games</button><br><br><button onclick="hide('games')">✕ قفل</button></div>
+
+<div id="settings" class="win">
+  <h2>⚙️ إعدادات BOSS</h2>
+  <p>غير اسم النظام:</p>
+  <input id="newName" value="BOSS OS EGYPT V3" style="width:80%;padding:10px"><br><br>
+  <p>غير الباسورد:</p>
+  <input id="newPass" value="1234" style="width:80%;padding:10px"><br><br>
+  <button onclick="saveSettings()">💾 حفظ</button>
+  <button onclick="hide('settings')">✕ قفل</button>
+  <p id="saveMsg" style="color:green"></p>
+</div>
+
+<script>
+let myPass = '1234';
+function unlock(){
+  if(document.getElementById('pass').value==myPass){
+    document.getElementById('lock').style.display='none';
+  } else { document.getElementById('err').innerText='الباسورد غلط يا BOSS!'; }
+}
+function lockAgain(){ document.getElementById('lock').style.display='flex'; }
+function show(id){ document.querySelectorAll('.win').forEach(w=>w.style.display='none'); document.getElementById(id).style.display='block'; }
+function hide(id){ document.getElementById(id).style.display='none'; }
+function goBrowser(){
+  let u=document.getElementById('urlBox').value;
+  if(!u.startsWith('http')) u='https://'+u;
+  document.getElementById('frame').src=u;
+}
+function calcGo(){
+  try{ document.getElementById('calcRes').innerText=eval(document.getElementById('calcBox').value); }
+  catch(e){ document.getElementById('calcRes').innerText='غلط!'; }
+}
+function saveSettings(){
+  myPass = document.getElementById('newPass').value;
+  document.getElementById('mainTitle').innerText = document.getElementById('newName').value;
+  document.getElementById('saveMsg').innerText = 'اتحفظ يا BOSS! الباسورد الجديد: ' + myPass;
+}
+setInterval(()=>{ document.getElementById('clock').innerText=new Date().toLocaleTimeString('ar-EG'); },1000);
+</script>
+</body>
+</html>
